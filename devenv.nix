@@ -8,7 +8,7 @@
     extensions = [ "pdo_sqlite" "intl" "zip" "bcmath" ];
     ini = ''
       memory_limit = 512M
-    '';
+    '' + builtins.readFile ./docker/php/uploads.ini;
   };
 
   # Node is needed for Vite (frontend assets).

@@ -227,6 +227,17 @@ sail artisan sail:add redis
 
 ---
 
+## Upload limit
+
+Uploads of up to 5 GB are allowed. The PHP limits live in one file,
+`docker/php/uploads.ini`, which both environments use:
+
+- Sail mounts it into PHP's config directory (see `compose.yaml`), so changes apply on the
+  next `sail up` without rebuilding the image.
+- devenv reads it into PHP's settings in `devenv.nix`, so changes apply on the next shell.
+
+---
+
 ## Project layout
 
 ```
@@ -237,4 +248,5 @@ routes/              Route definitions
 tests/               Feature and unit tests
 devenv.nix           devenv environment (PHP, Composer, Node, processes, setup script)
 compose.yaml         Laravel Sail Docker Compose definition
+docker/php/uploads.ini  PHP upload limits shared by Sail and devenv
 ```
