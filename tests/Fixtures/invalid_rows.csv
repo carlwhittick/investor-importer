@@ -1,0 +1,28 @@
+investor_id,name,age,investment_amount,investment_date
+1001,Valid Row,28,328085.43,13-11-2024
+1002,Valid One Decimal And Min Age,18,65339.2,22-02-2025
+1003,Siobhán O'Brien-Smith,120,0.01,01-01-2024
+  1004 ,  Valid Padded Fields  , 45 , 1500.50 , 10-10-2024 
+1005,Age Too Young,17,1000.00,06-05-2024
+1006,Age Too Old,121,1000.00,06-05-2024
+1007,Age Not A Number,abc,1000.00,06-05-2024
+1008,Age Not Whole,30.5,1000.00,06-05-2024
+1009,Amount Zero,40,0,06-05-2024
+1010,Amount Negative,40,-5,06-05-2024
+1011,Amount Three Decimals,40,1.234,06-05-2024
+1012,Amount With Symbol And Comma,40,"£1,000.00",06-05-2024
+1013,Amount Scientific,40,1e5,06-05-2024
+1014,Amount Missing,40,,06-05-2024
+1015,Date Impossible,40,1000.00,31-02-2025
+1016,Date Not Zero Padded,40,1000.00,5-1-2024
+1017,Date ISO Format,40,1000.00,2025-01-05
+1018,Date In Future,40,1000.00,01-01-2099
+007,Investor Id Leading Zero,40,1000.00,06-05-2024
+0,Investor Id Zero,40,1000.00,06-05-2024
+-5,Investor Id Negative,40,1000.00,06-05-2024
+1019,,40,1000.00,06-05-2024
+1020,"Name With
+Newline",40,1000.00,06-05-2024
+1021,Too Few Columns,40
+
+1022,Too Many Columns,40,1000.00,06-05-2024,extra
