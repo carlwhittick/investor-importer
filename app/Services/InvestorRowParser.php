@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Data\InvestorRow;
+use App\Support\Pence;
 
 /**
  * Validate and parse a single row. Raw PHP to save overhead of Laravel's validation library.
@@ -46,13 +47,11 @@ class InvestorRowParser
             return 'Invalid age';
         }
 
-        // No leading zeros except a lone 0 (0.50). Max 16 digits so the pence fit in a PHP int.
-        if (! preg_match('/^(0|[1-9]\d{0,15})(?:\.(\d{1,2}))?$/', $investmentAmount, $amount)) {
+        $pence = Pence::fromPounds($investmentAmount);
+
+        if ($pence === null) {
             return 'Invalid investment amount';
         }
-
-        // String maths, not floats: (int) (0.29 * 100) is 28.
-        $pence = (int) $amount[1] * 100 + (int) str_pad($amount[2] ?? '', 2, '0');
 
         if ($pence === 0) {
             return 'Investment amount must be more than 0';

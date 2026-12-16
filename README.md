@@ -78,9 +78,7 @@ __Ensure it is efficient and scalable, consider the dataset could contain 10k+ r
 - The import runs in the background: the upload returns straight away and the client polls for its status, because a big file would outlast an HTTP request.
 - If an import fails part-way, the batches already saved are kept. Uploading the same file again is safe because the last row wins.
 - Age is stored as given, so it goes out of date over time.
-- No authentication: the brief doesn't ask for it, but a real service would need it.
 - Uploads are limited to 100 MB, which is roughly 2 million rows.
-- Imports run one at a time, in upload order (a single queue worker).
 
 ## Next steps
 
