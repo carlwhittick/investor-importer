@@ -14,10 +14,12 @@ class ImportInvestorsJob implements ShouldQueue
 {
     use Queueable;
 
-    private const BATCH_SIZE = 1000;
+    private const BATCH_SIZE = 5000;
 
     // Big files take a while.
-    public int $timeout = 3600;
+    // 1M rows takes ~45 s, so the 100 MB upload limit (~2M rows) finishes well under 10 min.
+    // devenv.nix passes the same value to queue:listen.
+    public int $timeout = 600;
 
     // No automatic retry
     public int $tries = 1;
@@ -61,6 +63,8 @@ class ImportInvestorsJob implements ShouldQueue
         $imported += count($batch);
 
         $this->import->update(['status' => 'completed', 'rows_imported' => $imported, 'rows_skipped' => $skipped]);
+
+        Storage::delete($this->import->path);
     }
 
     /**
@@ -69,5 +73,8 @@ class ImportInvestorsJob implements ShouldQueue
     public function failed(): void
     {
         $this->import->update(['status' => 'failed']);
+
+        // No retries, so the file is no use any more.
+        Storage::delete($this->import->path);
     }
 }

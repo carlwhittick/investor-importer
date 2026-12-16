@@ -24,7 +24,7 @@ class StoreImportRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'file' => ['bail', 'required', 'file', 'extensions:csv,txt', 'max:5242880', new InvestorCsvHeader],
+            'file' => ['bail', 'required', 'file', 'extensions:csv,txt', 'max:102400', new InvestorCsvHeader],
         ];
     }
 }

@@ -31,6 +31,7 @@ class ImportInvestorsTest extends TestCase
         $this->assertSame(['completed', 4, 21], [$import->status, $import->rows_imported, $import->rows_skipped]);
         $this->assertSame(4, Investor::count());
         $this->assertSame(4, Investment::count());
+        Storage::assertMissing($import->path);
     }
 
     public function test_last_row_wins_for_duplicates(): void
