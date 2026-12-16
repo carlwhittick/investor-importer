@@ -2,22 +2,14 @@
 
 namespace App\Support;
 
-use Money\Currencies\ISOCurrencies;
-use Money\Formatter\DecimalMoneyFormatter;
-use Money\Money;
-
 final class Pence
 {
-    private static ?DecimalMoneyFormatter $formatter = null;
-
     /**
      * Format pence as pounds with 2 decimal places: 32808543 → "328085.43".
-     * A string, so no float rounding on the way out either.
+     * Integer maths and a string, so no float rounding on the way out.
      */
     public static function toPounds(int $pence): string
     {
-        self::$formatter ??= new DecimalMoneyFormatter(new ISOCurrencies);
-
-        return self::$formatter->format(Money::GBP($pence));
+        return sprintf('%d.%02d', intdiv($pence, 100), $pence % 100);
     }
 }
